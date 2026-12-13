@@ -29,7 +29,15 @@ header {
   display: flex;
   flex-direction: row;
   align-items: center;
+  padding-bottom: 20px;
+  border-bottom: var(--color-heading) solid;
 }
+
+header a {
+  font-size: 22px;
+  font-weight: 700;
+}
+
 .navbar {
   display: flex;
   flex-direction: row;

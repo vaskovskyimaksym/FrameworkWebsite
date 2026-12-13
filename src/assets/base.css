@@ -12,6 +12,8 @@
     --color-heading: black;
     --color-border: #ccc;
     --color-white: white;
+    --color-highlight: white;
+    --color-background-highlight: black;
   }
 }
 

@@ -59,8 +59,8 @@ function showNextProducts() {
       <div class="hero-content">
         <div class="hero-text-container">
           <div class="hero-text">
-            <h1>Welcome to Furniture House</h1>
-            <p>Your one-stop destination for quality furniture.</p>
+            <h1>Welcome to <span class="highlight">Furniture House</span></h1>
+            <p class="quote">Your one-stop destination for quality furniture.</p>
           </div>
           <a href="#" class="btn">Shop Now</a>
         </div>
@@ -109,7 +109,7 @@ section {
 }
 
 .hero {
-  padding: 50px 150px;
+  padding: 50px 120px;
 }
 
 .hero-content {
@@ -122,6 +122,11 @@ section {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+}
+
+.quote {
+  font-style: italic;
+  text-decoration: overline;
 }
 
 .hero-image-container {

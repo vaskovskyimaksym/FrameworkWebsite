@@ -43,3 +43,9 @@ ul {
   border: none;
   cursor: pointer;
 }
+
+.highlight {
+  color: var(--color-highlight);
+  background-color: var(--color-background-highlight);
+  padding: 10px 20px;
+}
