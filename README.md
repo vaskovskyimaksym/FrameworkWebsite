@@ -1,4 +1,9 @@
-# FrameworkWebsite
+# Furniture House
+
+IS11Z
+Vaskovskyi Maksym
+
+Website made with Vue Framework
 
 ## Project Setup
 

@@ -11,7 +11,7 @@ defineProps({
 
 <template>
   <header>
-    <img alt="Furniture House Logo" class="logo" :src="logo" width="125" height="125" />
+    <img alt="Furniture House Logo" class="logo" :src="logo" width="100" height="100" />
 
     <nav>
       <ul class="navbar">
@@ -31,6 +31,8 @@ header {
   align-items: center;
   padding-bottom: 20px;
   border-bottom: var(--color-heading) solid;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 header a {
