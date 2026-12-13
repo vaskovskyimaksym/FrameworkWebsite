@@ -10,6 +10,8 @@
   :root {
     --color-background: #c0abab;
     --color-heading: black;
+    --color-border: #ccc;
+    --color-white: white;
   }
 }
 

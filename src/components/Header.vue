@@ -10,32 +10,32 @@ defineProps({
 </script>
 
 <template>
-    <header>
-        <img alt="Furniture House Logo" class="logo" :src="logo" width="125" height="125" />
+  <header>
+    <img alt="Furniture House Logo" class="logo" :src="logo" width="125" height="125" />
 
-        <nav>
-            <ul class="navbar">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Products</a></li>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav>
+      <ul class="navbar">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Products</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 </template>
 
 <style scoped>
 header {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
 }
 .navbar {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
 }
 nav {
-    width: 100%;
+  width: 100%;
 }
 </style>

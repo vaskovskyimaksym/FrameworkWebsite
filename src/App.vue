@@ -1,5 +1,55 @@
 <script setup>
+import { computed, ref } from 'vue'
+
 import Header from './components/Header.vue'
+import ProductCard from './components/ProductCard.vue'
+import heroImage from './assets/hero-image.webp'
+import modernSleeperSofa from './assets/products/ModernSleeperHandTuftedSofa.avif'
+import modernVShapeCouch from './assets/products/ModernVShapeCouch.webp'
+import uShapedCloudCouch from './assets/products/UShapedCloudCouch.avif'
+import modernModularSectionalSofa from './assets/products/ModernModularSectionalSofa.avif'
+
+const products = [
+  {
+    title: 'Modern Sleeper Hand-Tufted Sofa',
+    price: 199.99,
+    imageSrc: modernSleeperSofa
+  },
+  {
+    title: 'Modern V-Shape Couch',
+    price: 299.99,
+    imageSrc: modernVShapeCouch
+  },
+  {
+    title: 'U-Shaped Cloud Couch',
+    price: 399.99,
+    imageSrc: uShapedCloudCouch
+  },
+  {
+    title: 'Modern Modular Sectional Sofa',
+    price: 449.99,
+    imageSrc: modernModularSectionalSofa
+  },
+]
+
+const currentProductIndex = ref(0)
+
+const shownProducts = computed(() => 
+  [
+    products[currentProductIndex.value], 
+    products[(currentProductIndex.value + 1) % products.length], 
+    products[(currentProductIndex.value + 2) % products.length]
+  ]
+)  
+
+function showPreviousProducts() {
+  currentProductIndex.value = (currentProductIndex.value - 1 + products.length) % products.length
+}
+
+function showNextProducts() {
+  currentProductIndex.value = (currentProductIndex.value + 1) % products.length
+}
+
 </script>
 
 <template>
@@ -15,25 +65,36 @@ import Header from './components/Header.vue'
           <a href="#" class="btn">Shop Now</a>
         </div>
         <div class="hero-image-container">
-          <img src="./assets/hero-image.webp" alt="Furniture House Hero Image" class="hero-image" />
+          <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image" />
         </div>
       </div>
     </section>
 
     <section class="featured-products">
-      <h2>Featured Products</h2>
+      <h1>Featured Products</h1>
       <div class="product-grid">
-        <!-- Product items will go here -->
+        <ProductCard
+          v-for="product in shownProducts"
+          :title="product.title"
+          :price="product.price"
+          :image-src="product.imageSrc"
+        />
+        <button class="pagination-button pagination-button-prev" type="button" @click="showPreviousProducts" aria-label="Previous products">
+          <
+        </button>
+        <button class="pagination-button pagination-button-next" type="button" @click="showNextProducts" aria-label="Next products">
+          >
+        </button>
       </div>
     </section>
 
     <section class="about-us">
-      <h2>About Us</h2>
+      <h1>About Us</h1>
       <p>We are dedicated to providing the best furniture for your home and office.</p>
     </section>
 
     <section class="contact">
-      <h2>Contact Us</h2>
+      <h1>Contact Us</h1>
       <form>
         <!-- Contact form fields will go here -->
       </form>
@@ -43,14 +104,18 @@ import Header from './components/Header.vue'
 
 <style scoped>
 
-.hero {
+section {
   text-align: center;
+}
+
+.hero {
   padding: 50px 150px;
 }
 
 .hero-content {
   display: flex;
   justify-content: space-between;
+  gap: 50px;
 }
 
 .hero-text-container {
@@ -65,6 +130,35 @@ import Header from './components/Header.vue'
 
 .hero-image {
   max-width: 1000px;
+}
+
+.product-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+  grid-auto-flow: column;
+  overflow-x: hidden;
+}
+
+.pagination-button {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 0;
+  border-radius: 50%;
+  top: 50%;
+  font-size: 40px;
+  background-color: var(--color-border);
+}
+
+.pagination-button-prev {
+  left: 0;
+}
+
+.pagination-button-next {
+  right: 0;
 }
 
 </style>
