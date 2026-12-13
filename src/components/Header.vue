@@ -1,0 +1,41 @@
+<script setup>
+import logo from '@/assets/logo.png'
+
+defineProps({
+  title: {
+    type: String,
+    default: 'My Website'
+  }
+})
+</script>
+
+<template>
+    <header>
+        <img alt="Furniture House Logo" class="logo" :src="logo" width="125" height="125" />
+
+        <nav>
+            <ul class="navbar">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+</template>
+
+<style scoped>
+header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+nav {
+    width: 100%;
+}
+</style>

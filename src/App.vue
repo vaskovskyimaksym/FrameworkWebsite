@@ -1,26 +1,22 @@
 <script setup>
+import Header from './components/Header.vue'
 </script>
 
 <template>
-  <header>
-    <img alt="Furniture House Logo" class="logo" src="./assets/logo.png" width="125" height="125" />
-
-    <nav class="navbar">
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
+  <Header title="Furniture House"></Header>
   <main>
     <section class="hero">
       <div class="hero-content">
-        <h1>Welcome to Furniture House</h1>
-        <p>Your one-stop destination for quality furniture.</p>
-        <a href="#" class="btn">Shop Now</a>
+        <div class="hero-text-container">
+          <div class="hero-text">
+            <h1>Welcome to Furniture House</h1>
+            <p>Your one-stop destination for quality furniture.</p>
+          </div>
+          <a href="#" class="btn">Shop Now</a>
+        </div>
+        <div class="hero-image-container">
+          <img src="./assets/hero-image.webp" alt="Furniture House Hero Image" class="hero-image" />
+        </div>
       </div>
     </section>
 
@@ -46,5 +42,29 @@
 </template>
 
 <style scoped>
+
+.hero {
+  text-align: center;
+  padding: 50px 150px;
+}
+
+.hero-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.hero-text-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.hero-image-container {
+  padding: 20px;
+}
+
+.hero-image {
+  max-width: 1000px;
+}
 
 </style>
