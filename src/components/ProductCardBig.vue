@@ -23,7 +23,7 @@ defineProps({
       <h2>{{ title }}</h2>
       <div class="price-container">
         <p class="product-price">${{ Number(price).toFixed(2) }}</p>
-        <button class="btn add" type="button">Add to Cart</button>
+        <RouterLink to="/products#categories" class="btn add">Add to Cart</RouterLink>
       </div>
     </div>
   </div>
@@ -31,7 +31,6 @@ defineProps({
 
 <style scoped>
 .product-card {
-  position: relative;
   border: 3px solid var(--color-border);
   padding: 20px;
   text-align: center;
@@ -44,8 +43,9 @@ defineProps({
 
 .product-img {
   width: 100%;
-  border-radius: 30px;
+  height: 75%;
   object-fit: cover;
+  border-radius: 30px;
 }
 
 .product-info {
@@ -63,9 +63,13 @@ defineProps({
 }
 
 .product-price {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   margin: 0;
+}
+
+.add {
+
 }
 
 </style>

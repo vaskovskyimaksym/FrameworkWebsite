@@ -69,7 +69,6 @@ h2 {
 }
 
 .product-card {
-  position: relative;
   border: 3px solid var(--color-border);
   padding: 20px;
   text-align: center;

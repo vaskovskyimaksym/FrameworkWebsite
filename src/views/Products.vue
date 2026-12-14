@@ -92,7 +92,7 @@ onMounted(() => {
 
 <template>
   <main>
-    <section class="featured-products">
+    <section id="categories">
       <h1>Categories</h1>
       <div class="categories-grid">
         <CategoryCard

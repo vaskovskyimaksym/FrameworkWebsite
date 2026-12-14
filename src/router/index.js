@@ -1,14 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import Home from '../views/Home.vue'
-// import About from '../views/About.vue'
+import About from '../views/About.vue'
 // import Contact from '../views/Contact.vue'
 import Products from '../views/Products.vue'
 
 const routes = [
   { path: '/', name: 'home', component: Home },
   { path: '/products', name: 'products', component: Products },
-  { path: '/about', redirect: { path: '/', hash: '#about-us' } },
+  { path: '/about', name: 'about', component: About },
   { path: '/contact', redirect: { path: '/', hash: '#contact' } },
   { path: '/sofas', redirect: { name: 'products', query: { category: 'Sofas' } } },
   { path: '/chairs', redirect: { name: 'products', query: { category: 'Chairs' } } },
@@ -24,6 +24,20 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) {
+      return savedPosition
+    }
+
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth',
+      }
+    }
+
+    return { top: 0 }
+  },
 })
 
 export default router
