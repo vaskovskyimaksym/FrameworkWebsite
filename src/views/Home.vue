@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-import ProductCard from '@/components/ProductCard.vue'
+import ProductCardBig from '@/components/ProductCardBig.vue'
 
 import heroImage from '@/assets/hero-image.webp'
 import ourStory from '@/assets/OurStory.avif'
@@ -49,7 +49,7 @@ function showNextProducts() {
     <section class="featured-products">
       <h1>Featured Products</h1>
       <div class="product-grid">
-        <ProductCard
+        <ProductCardBig
           v-for="product in shownProducts"
           :title="product.title"
           :price="product.price"

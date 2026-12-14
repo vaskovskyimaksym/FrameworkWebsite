@@ -5,14 +5,34 @@ defineProps({
     type: String,
     default: 'Default Title'
   },
+  category: {
+    type: String,
+    default: ''
+  },
   price: {
     type: Number,
     default: 0.00
   },
   imageSrc: {
-        type: String,
-        default: ''
-    },
+    type: String,
+    default: ''
+  },
+  materials: {
+    type: Array,
+    default: () => []
+  },
+  length: {
+    type: Number,
+    default: 0
+  },
+  width: {
+    type: Number,
+    default: 0
+  },
+  color: {
+    type: String,
+    default: ''
+  },
 })
 </script>
 
@@ -21,13 +41,33 @@ defineProps({
     <img class="product-img" :src="imageSrc" :alt="title"/>
     <div class="product-info">
       <h2>{{ title }}</h2>
-      <p class="product-price">${{ Number(price).toFixed(2) }}</p>
+      <div class="product-description">
+        <p class="product-details">
+          <span>{{ category }}</span>
+          <span>{{ materials.join(', ') }}</span>
+          <span>{{ color }}</span>
+          <span>{{ length }} x {{ width }} cm</span>
+        </p>
+        <div class="price-container">
+          <p class="product-price">${{ Number(price).toFixed(2) }}</p>
+          <button class="btn add" type="button">Add to Cart</button>
+        </div>
+      </div>
     </div>
-    <button class="btn add" type="button">Add to Cart</button>
   </div>
 </template>
 
 <style scoped>
+
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 25px;
+  height: 75px;
+}
+
 .product-card {
   position: relative;
   border: 3px solid var(--color-border);
@@ -37,20 +77,34 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: 10px;
-  height: 700px;
+  height: 500px;
+  justify-content: space-between;
 }
 
 .product-img {
   width: 100%;
-  border-radius: 30px;
+  height: 70%;
   object-fit: cover;
+  border-radius: 30px;
+}
+
+.product-description {
+  gap: 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-info {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+}
+
+.price-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  align-items: center;
 }
 
 .product-price {
@@ -59,10 +113,11 @@ defineProps({
   margin: 0;
 }
 
-.add {
-  position: absolute;
-  bottom: 20px;
-  right: 20px;
+.product-details {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 20px;
 }
 
 </style>

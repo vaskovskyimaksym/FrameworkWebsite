@@ -1,29 +1,34 @@
 <script setup>
-
 defineProps({
   title: {
     type: String,
     default: 'Default Title'
   },
   imageSrc: {
-        type: String,
-        default: ''
-    },
+    type: String,
+    default: ''
+  },
   link: {
-      type: String,
-      default: ''
+    type: String,
+    default: ''
+  },
+  filterCategory: {
+    type: String,
+    default: ''
   },
 })
+
+defineEmits(['select'])
 </script>
 
 <template>
   <div class="category-card">
-    <RouterLink :to="link">
+    <button type="button" @click="$emit('select', filterCategory)">
       <img class="category-img" :src="imageSrc" :alt="title"/>
       <div class="category-info">
         <h2>{{ title }}</h2>
       </div>
-    </RouterLink>
+    </button>
   </div>
 </template>
 
@@ -39,10 +44,17 @@ defineProps({
   gap: 10px;
 }
 
-.category-card > a {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
+.category-card > button {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  flex-direction: column;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .category-img {
