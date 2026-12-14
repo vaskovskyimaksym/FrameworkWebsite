@@ -18,7 +18,7 @@ defineProps({
 
 <template>
   <div class="product-card">
-    <img class="product-img" :src="imageSrc" :alt="title" />
+    <img class="product-img" :src="imageSrc" :alt="title"/>
     <div class="product-info">
       <h2>{{ title }}</h2>
       <p class="product-price">${{ Number(price).toFixed(2) }}</p>
@@ -41,8 +41,9 @@ defineProps({
 }
 
 .product-img {
-  max-width: 100%;
+  width: 100%;
   border-radius: 30px;
+  object-fit: cover;
 }
 
 .product-info {

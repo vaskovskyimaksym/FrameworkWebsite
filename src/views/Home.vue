@@ -4,35 +4,10 @@ import { computed, ref } from 'vue'
 import ProductCard from '@/components/ProductCard.vue'
 
 import heroImage from '@/assets/hero-image.webp'
-import modernSleeperSofa from '@/assets/products/ModernSleeperHandTuftedSofa.avif'
-import modernVShapeCouch from '@/assets/products/ModernVShapeCouch.webp'
-import uShapedCloudCouch from '@/assets/products/UShapedCloudCouch.avif'
-import modernModularSectionalSofa from '@/assets/products/ModernModularSectionalSofa.avif'
 import ourStory from '@/assets/OurStory.avif'
 import ourMission from '@/assets/ourMission.jpg'
 
-const products = [
-  {
-    title: 'Modern Sleeper Hand-Tufted Sofa',
-    price: 199.99,
-    imageSrc: modernSleeperSofa
-  },
-  {
-    title: 'Modern V-Shape Couch',
-    price: 299.99,
-    imageSrc: modernVShapeCouch
-  },
-  {
-    title: 'U-Shaped Cloud Couch',
-    price: 399.99,
-    imageSrc: uShapedCloudCouch
-  },
-  {
-    title: 'Modern Modular Sectional Sofa',
-    price: 449.99,
-    imageSrc: modernModularSectionalSofa
-  },
-]
+import { products } from '@/data/products.js'
 
 const currentProductIndex = ref(0)
 
@@ -63,10 +38,10 @@ function showNextProducts() {
             <h1>Welcome to <span class="highlight">Furniture House</span></h1>
             <p class="quote">Your one-stop destination for quality furniture.</p>
           </div>
-          <a href="#" class="btn">Shop Now</a>
+          <RouterLink to="/products" class="btn">Shop Now</RouterLink>
         </div>
         <div class="hero-image-container">
-          <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image">
+          <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image"/>
         </div>
       </div>
     </section>
@@ -96,7 +71,7 @@ function showNextProducts() {
       <div class="story-and-mission-container">
         <div class="about-us-container">
           <div class="about-us-img-container">
-            <img :src="ourStory" alt="Furniture House Hero Image" class="about-us-img">
+            <img :src="ourStory" alt="Furniture House Hero Image" class="about-us-img"/>
           </div>
           <div class="about-us-text">
             <h2>Our Story</h2>
@@ -109,7 +84,7 @@ function showNextProducts() {
 
         <div class="about-us-container">
           <div class="about-us-img-container">
-            <img :src="ourMission" alt="Furniture House Hero Image" class="about-us-img">
+            <img :src="ourMission" alt="Furniture House Hero Image" class="about-us-img"/>
           </div>
           <div class="about-us-text">
             <h2>Our Mission</h2>

@@ -11,7 +11,7 @@ import logo from '@/assets/logo.png'
       <nav>
         <ul class="navbar">
           <li><RouterLink :to="{ name: 'home' }">Home</RouterLink></li>
-          <li><RouterLink :to="{ name: 'products' }">Products</RouterLink></li>
+          <li><RouterLink to="/products">Products</RouterLink></li>
           <li><RouterLink to="/about">About Us</RouterLink></li>
           <li><RouterLink to="/contact">Contact</RouterLink></li>
         </ul>
