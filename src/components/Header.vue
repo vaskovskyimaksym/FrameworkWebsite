@@ -5,14 +5,14 @@ import logo from '@/assets/logo.png'
 
 <template>
   <header>
-    <img alt="Furniture House Logo" class="logo" :src="logo" width="100" height="100" />
+    <img alt="Furniture House Logo" class="logo" :src="logo" width="80" height="80" />
 
     <nav>
       <ul class="navbar">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Products</a></li>
-        <li><a href="#">About Us</a></li>
-        <li><a href="#">Contact</a></li>
+        <li><RouterLink :to="{ name: 'home' }">Home</RouterLink></li>
+        <li><RouterLink :to="{ name: 'products' }">Products</RouterLink></li>
+        <li><RouterLink to="/about">About Us</RouterLink></li>
+        <li><RouterLink to="/contact">Contact</RouterLink></li>
       </ul>
     </nav>
   </header>
