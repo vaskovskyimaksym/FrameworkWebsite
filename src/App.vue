@@ -8,6 +8,9 @@ import modernSleeperSofa from './assets/products/ModernSleeperHandTuftedSofa.avi
 import modernVShapeCouch from './assets/products/ModernVShapeCouch.webp'
 import uShapedCloudCouch from './assets/products/UShapedCloudCouch.avif'
 import modernModularSectionalSofa from './assets/products/ModernModularSectionalSofa.avif'
+import ourStory from './assets/OurStory.avif'
+import ourMission from './assets/ourMission.jpg'
+//import aboutUsImage from './assets/about-us-image.webp'
 
 const products = [
   {
@@ -65,7 +68,7 @@ function showNextProducts() {
           <a href="#" class="btn">Shop Now</a>
         </div>
         <div class="hero-image-container">
-          <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image" />
+          <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image">
         </div>
       </div>
     </section>
@@ -90,7 +93,36 @@ function showNextProducts() {
 
     <section class="about-us">
       <h1>About Us</h1>
-      <p>We are dedicated to providing the best furniture for your home and office.</p>
+      <p class="italic">At <strong>Furniture House</strong>, we believe that furniture is more than just something you put in a room — it's what makes a house feel like home.</p>
+
+      <div class="story-and-mission-container">
+        <div class="about-us-container">
+          <div class="about-us-img-container">
+            <img :src="ourStory" alt="Furniture House Hero Image" class="about-us-img">
+          </div>
+          <div class="about-us-text">
+            <h2>Our Story</h2>
+            <p>
+              <strong>Furniture House</strong> was created with one simple goal: 
+              to make stylish, comfortable, and affordable furniture accessible to everyone.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-us-container">
+          <div class="about-us-img-container">
+            <img :src="ourMission" alt="Furniture House Hero Image" class="about-us-img">
+          </div>
+          <div class="about-us-text">
+            <h2>Our Mission</h2>
+            <p>
+              <strong>Our mission</strong> is to help people create comfortable, 
+              beautiful spaces where they can relax, work, and enjoy life.
+            </p>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <section class="contact">
@@ -134,7 +166,8 @@ section {
 }
 
 .hero-image {
-  max-width: 1000px;
+  width: 1000px;
+  border-radius: 20px;
 }
 
 .product-grid {
@@ -164,6 +197,30 @@ section {
 
 .pagination-button-next {
   right: 0;
+}
+
+.story-and-mission-container {
+  display: flex;
+  gap: 30px;
+}
+
+.about-us-container {
+  width: 100%;
+}
+
+.about-us-img-container {
+  width: 100%;
+}
+
+.about-us-img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.about-us-text {
+  text-align: left;
 }
 
 </style>
