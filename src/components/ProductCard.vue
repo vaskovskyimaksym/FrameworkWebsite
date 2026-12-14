@@ -119,4 +119,24 @@ h2 {
   padding: 0 20px;
 }
 
+
+
+@media (max-width: 768px) {
+  span {
+    font-size: 12px;
+  }
+
+  .product-img {
+    height: 60%;
+  }
+
+  .product-info {
+    height: 40%;
+  }
+
+  .product-card {
+    height: 450px;
+  }
+}
+
 </style>

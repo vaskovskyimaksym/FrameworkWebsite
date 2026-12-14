@@ -69,6 +69,29 @@ defineProps({
 }
 
 .add {
+  width: 125px;
+  height: 40px;
+}
+
+@media screen and (max-width: 768px) { 
+  .product-card {
+    height: 330px;
+    width: 75vw;
+  }
+
+  .add {
+    width: 60px;
+    height: 20px;
+    font-size: 10px;
+  }
+
+  .product-img {
+    height: 60%;
+  }
+
+  .product-info {
+    height: 40%;
+  }
 
 }
 

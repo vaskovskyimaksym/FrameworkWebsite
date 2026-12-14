@@ -5,7 +5,7 @@ import logo from '@/assets/logo.png'
 
 <template>
   <header>
-    <img alt="Furniture House Logo" class="logo" :src="logo" width="80" height="80" />
+    <img alt="Furniture House Logo" class="logo" :src="logo" />
 
     <nav>
       <ul class="navbar">
@@ -19,6 +19,7 @@ import logo from '@/assets/logo.png'
 </template>
 
 <style scoped>
+
 header {
   display: flex;
   flex-direction: row;
@@ -34,12 +35,36 @@ header a {
   font-weight: 700;
 }
 
+nav {
+  width: 100%;
+}
+
 .navbar {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
 }
-nav {
-  width: 100%;
+
+.logo {
+  width: 80px;
+  height: 80px;
 }
+
+@media screen and (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  header a {
+    font-size: 15px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
 </style>

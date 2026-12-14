@@ -72,4 +72,10 @@ defineEmits(['select'])
   height: 10%;
 }
 
+@media screen and (max-width: 768px) {
+  .category-card {
+    height: 300px;
+  }
+}
+
 </style>

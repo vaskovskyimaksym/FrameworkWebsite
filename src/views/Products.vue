@@ -259,22 +259,15 @@ section {
   font-weight: 700;
 }
 
-@media (max-width: 1100px) {
-  .categories-grid,
-  .products-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 700px) {
+@media (max-width: 768px) {
   .categories-grid,
   .products-grid,
   .filters {
     grid-template-columns: 1fr;
+  }
+
+  .categories-grid {
+    padding: 0;
   }
 }
 

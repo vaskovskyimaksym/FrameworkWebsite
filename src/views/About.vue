@@ -97,6 +97,9 @@ import ourMission from '@/assets/ourMission.jpg'
 
 .about-hero h1 {
   color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .intro {
@@ -165,4 +168,13 @@ import ourMission from '@/assets/ourMission.jpg'
   margin: 0 0 10px;
   font-size: 26px;
 }
+
+
+
+@media (max-width: 768px) {
+  .values-grid {
+    grid-template-columns: none;
+  }
+}
+
 </style>

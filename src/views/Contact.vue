@@ -224,24 +224,19 @@ function submitForm() {
   font-weight: 700;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
   .contact-content {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 700px) {
-  .contact-hero {
-    min-height: 360px;
+    flex-direction: column;
   }
 
-  .contact-hero h1 {
-    font-size: 38px;
+  .contact-details {
+    width: 100%;
+    box-sizing: border-box;
   }
 
-  .contact-details,
   .contact-form-container {
-    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
   }
 }
 </style>

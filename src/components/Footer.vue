@@ -55,4 +55,10 @@ nav {
   gap: 20px;
 }
 
+@media screen and (max-width: 768px) { 
+  .footer-container {
+    width: 300px;
+  }
+}
+
 </style>

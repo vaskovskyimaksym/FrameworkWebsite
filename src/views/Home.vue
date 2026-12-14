@@ -35,7 +35,7 @@ function showNextProducts() {
             <h1>Welcome to <span class="highlight">Furniture House</span></h1>
             <p class="quote">Your one-stop destination for quality furniture.</p>
           </div>
-          <RouterLink to="/products" class="btn">Shop Now</RouterLink>
+          <RouterLink to="/products" class="btn shop">Shop Now</RouterLink>
         </div>
         <div class="hero-image-container">
           <img :src="heroImage" alt="Furniture House Hero Image" class="hero-image"/>
@@ -66,6 +66,10 @@ function showNextProducts() {
 
 <style scoped>
 
+.hero-text h1 {
+  width: 500px;
+}
+
 section {
   text-align: center;
 }
@@ -76,14 +80,21 @@ section {
 
 .hero-content {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   gap: 50px;
+  flex-direction: row;
+  align-items: center;
 }
 
 .hero-text-container {
   display: flex;
   flex-direction: column;
   justify-content: space-around;
+  align-items: center;
+}
+
+.shop {
+  width: 500px;
 }
 
 .quote {
@@ -127,6 +138,34 @@ section {
 
 .pagination-button-next {
   right: 0;
+}
+
+@media screen and (max-width: 768px) {
+  h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    padding: 0;
+  }
+
+  .hero-content {
+    flex-direction: column;
+  }
+
+  .hero-image {
+    width: 100vw;
+  }
+
+  .shop {
+    width: 300px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
 }
 
 </style>
