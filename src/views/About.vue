@@ -75,17 +75,22 @@ import ourMission from '@/assets/ourMission.jpg'
 }
 
 .about-hero {
+  position: relative;
   min-height: 420px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 70px 20px;
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.38)), url(@/assets/header.jpg) center / cover;
+  background-color: rgba(0, 0, 0, 0.45);
+  background-image: url('@/assets/header.jpg');
+  background-position: center;
+  background-size: cover;
+  background-blend-mode: darken;
   border-radius: 30px;
 }
 
 .about-hero-text {
+  position: relative;
   max-width: 760px;
   color: var(--color-white);
 }
