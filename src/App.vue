@@ -2,7 +2,9 @@
 import { computed, ref } from 'vue'
 
 import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
 import ProductCard from './components/ProductCard.vue'
+
 import heroImage from './assets/hero-image.webp'
 import modernSleeperSofa from './assets/products/ModernSleeperHandTuftedSofa.avif'
 import modernVShapeCouch from './assets/products/ModernVShapeCouch.webp'
@@ -56,7 +58,7 @@ function showNextProducts() {
 </script>
 
 <template>
-  <Header title="Furniture House"></Header>
+  <Header></Header>
   <main>
     <section class="hero">
       <div class="hero-content">
@@ -122,16 +124,9 @@ function showNextProducts() {
           </div>
         </div>
       </div>
-
-    </section>
-
-    <section class="contact">
-      <h1>Contact Us</h1>
-      <form>
-        <!-- Contact form fields will go here -->
-      </form>
     </section>
   </main>
+  <Footer></Footer>
 </template>
 
 <style scoped>

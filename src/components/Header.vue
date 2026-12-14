@@ -1,12 +1,6 @@
 <script setup>
 import logo from '@/assets/logo.png'
 
-defineProps({
-  title: {
-    type: String,
-    default: 'My Website'
-  }
-})
 </script>
 
 <template>
