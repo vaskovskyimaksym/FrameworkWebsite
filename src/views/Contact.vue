@@ -25,7 +25,7 @@ function submitForm() {
   <main class="contact-page">
     <section class="contact-hero">
       <div class="contact-hero-text">
-        <h1 ><span class="highlight">Contact Us</span></h1>
+        <h1><span class="highlight">Contact Us</span></h1>
         <p class="intro">
           Have a question about a product or need help choosing furniture?
           Our team is happy to help.

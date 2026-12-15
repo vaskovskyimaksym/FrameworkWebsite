@@ -1,6 +1,5 @@
 <script setup>
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, ref } from 'vue'
 
 import CategoryCard from '@/components/CategoryCard.vue'
 import ProductCard from '@/components/ProductCard.vue'
@@ -19,7 +18,6 @@ const minWidth = ref('')
 const maxWidth = ref('')
 const minPrice = ref('')
 const maxPrice = ref('')
-const route = useRoute()
 
 const materials = computed(() =>
   [...new Set(products.flatMap(product => product.materials))]
@@ -45,7 +43,6 @@ const filteredProducts = computed(() => {
     const matchesMaxWidth = !maxWidth.value || product.width <= Number(maxWidth.value)
     const matchesCategory = !selectedCategory.value || product.category === selectedCategory.value
     const matchesColor = !selectedColor.value || product.color === selectedColor.value
-
     const matchesMinPrice = !minPrice.value || product.price >= Number(minPrice.value)
     const matchesMaxPrice = !maxPrice.value || product.price <= Number(maxPrice.value)
 
@@ -70,23 +67,8 @@ function resetFilters() {
 
 async function selectCategory(category) {
   selectedCategory.value = category
-  await nextTick()
   searchSection.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
-
-watch(
-  () => route.query.category,
-  async (category) => {
-    if (!category) return
-    await selectCategory(category)
-  },
-)
-
-onMounted(() => {
-  if (route.query.category) {
-    selectCategory(route.query.category)
-  }
-})
 
 </script>
 
